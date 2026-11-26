@@ -53,7 +53,7 @@ export async function importJSON(file: File) {
   if (file.size > 20_000_000) throw new Error('Backup is too large (20 MB maximum).');
   const imported = validateBackup(JSON.parse(await file.text()) as unknown);
   // Explicit restore action replaces the database; recommend exporting the previous data first.
-  await db.transaction('rw', db.tanks, db.breeders, db.cycles, db.tasks, db.events, db.settings, async () => {
+  await db.transaction('rw', [db.tanks, db.breeders, db.cycles, db.tasks, db.events, db.settings], async () => {
     await Promise.all([db.tanks.clear(), db.breeders.clear(), db.cycles.clear(), db.tasks.clear(), db.events.clear(), db.settings.clear()]);
     await db.tanks.bulkAdd(imported.tanks);
     await db.breeders.bulkAdd(imported.breeders);

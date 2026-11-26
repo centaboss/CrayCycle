@@ -40,7 +40,7 @@ export async function deleteBreeder(id: string) {
   });
 }
 export async function removeDemoData() {
-  await db.transaction('rw', db.breeders, db.tanks, db.cycles, db.tasks, db.events, async () => {
+  await db.transaction('rw', [db.breeders, db.tanks, db.cycles, db.tasks, db.events], async () => {
     const [breeders, tanks, cycles, tasks, events] = await Promise.all([
       db.breeders.toArray(), db.tanks.toArray(), db.cycles.toArray(), db.tasks.toArray(), db.events.toArray()
     ]);

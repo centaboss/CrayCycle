@@ -27,7 +27,7 @@ export function BreederForm({data,existing,onDone,onCancel,onSave}:{data:FarmSna
   return <form onSubmit={submit} className="form-stack"><div className="form-grid">
     <Field label="Breeder ID *"><input value={code} required onChange={e=>setCode(e.target.value)} maxLength={30}/></Field>
     <Field label="Nickname"><input value={nickname} onChange={e=>setNickname(e.target.value)} placeholder="e.g. Pearl" maxLength={60}/></Field>
-    <Field label="Species *"><input required value={species} onChange={e=>setSpecies(e.target.value)} list="species-options" maxLength={100}/><datalist id="species-options"><option value="Cherax quadricarinatus"/><option value="Other / Unknown"/></datalist></Field>
+    <Field label="Species *"><input required value={species} onChange={e=>setSpecies(e.target.value)} list="species-options" maxLength={100}/><datalist id="species-options"><option value="Cherax quadricarinatus"/><option value="Cherax destructor"/><option value="Procambarus clarkii"/><option value="Procambarus virginalis"/><option value="Pacifastacus leniusculus"/><option value="Cambarellus patzcuarensis"/><option value="Other / Unknown"/></datalist></Field>
     <Field label="Tank / pond *"><select value={tankId} required onChange={e=>setTankId(e.target.value)}><option value="">Choose tank</option>{data.tanks.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></Field>
     <Field label="Approx. age (months)"><input type="number" min="0" max="300" value={ageMonths} onChange={e=>setAgeMonths(e.target.value)} placeholder="Optional"/></Field>
     <Field label="Registered on *"><input type="date" value={registeredOn} onChange={e=>setRegisteredOn(e.target.value)} required/></Field>

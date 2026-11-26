@@ -31,7 +31,7 @@ export async function seedDemoData() {
     {id:'demo-task-5',breederId:breeders[3].id,cycleId:'demo-cycle-4',title:'Record nursery juvenile count',dueOn:at(-5),priority:'normal',status:'done',notes:'27 juveniles seen.',isDemo:true},
     {id:'demo-task-6',title:'Clean observation tools',dueOn:at(5),priority:'low',status:'pending',notes:'General farm task.',isDemo:true}
   ];
-  await db.transaction('rw', db.tanks, db.breeders, db.cycles, db.tasks, db.events, async () => {
+  await db.transaction('rw', [db.tanks, db.breeders, db.cycles, db.tasks, db.events], async () => {
     for (const tank of tanks) if (!await db.tanks.get(tank.id)) await db.tanks.add(tank);
     for (const breeder of breeders) if (!await db.breeders.get(breeder.id)) {
       const codeOwner = await db.breeders.where('code').equals(breeder.code).first();
